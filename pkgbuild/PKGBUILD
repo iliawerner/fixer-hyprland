@@ -1,0 +1,33 @@
+# Fixer as an Arch package, built from this checkout: bin/install runs it.
+# The package for the AUR is this recipe with a release tarball as its source;
+# CONTRIBUTING.md, "Releasing", says how it is made.
+pkgname=fixer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Fixer for Hyprland: rewrite the selected text with Gemini from a hotkey'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'libxkbcommon' 'hyprland' 'wl-clipboard' 'libsecret')
+optdepends=('libnotify: notifications outside Omarchy'
+            'gnome-keyring: a keyring to hold the Gemini API key'
+            'xdg-utils: open the actions folder from the window')
+makedepends=('cmake' 'gcc' 'make' 'pkgconf')
+# No separate package of debugging symbols, whatever makepkg.conf asks for:
+# bin/install would install it too.
+options=('!debug')
+source=()
+sha256sums=()
+
+build() {
+  # /usr/lib/fixer holds the window program, as Arch keeps helper programs.
+  cmake -S "$startdir/.." -B "$srcdir/build" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
+    -DFIXER_VERSION="$pkgver"
+  cmake --build "$srcdir/build" -j"$(nproc)" --target fixer fixer-window
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

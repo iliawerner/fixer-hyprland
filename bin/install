@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+
+# Builds the Arch package from this checkout and installs it, so fixer is on
+# PATH and Fixer is in the app launcher. Arguments go to makepkg; the install
+# step asks for the administrator's password.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root/pkgbuild"
+exec makepkg -fsi "$@"

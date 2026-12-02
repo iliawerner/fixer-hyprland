@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Fixer
+GenericName=Text rewriter
+GenericName[ru]=Правка текста
+Comment=Past operations of Fixer, their results and the Gemini key
+Comment[ru]=История операций Fixer, их результаты и ключ Gemini
+Exec=fixer open
+Icon=fixer
+Terminal=false
+Categories=Utility;TextTools;
+Keywords=fixer;grammar;rewrite;gemini;text;history;
+StartupWMClass=fixer

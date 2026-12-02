@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/window">
+        <file>Main.qml</file>
+        <file>Mono.qml</file>
+        <file>Pane.qml</file>
+        <file>TextPane.qml</file>
+        <file>OperationRow.qml</file>
+        <file>Hint.qml</file>
+        <file>HelpOverlay.qml</file>
+    </qresource>
+</RCC>
