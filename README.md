@@ -59,6 +59,10 @@ bin/install
 `bin/install` builds the package with `makepkg` and installs it.
 `sudo pacman -R fixer` removes it. The package is not in the AUR yet.
 
+Or without building: download the package from
+[Releases](https://github.com/iliawerner/fixer-hyprland/releases) and
+install it with `sudo pacman -U fixer-*.pkg.tar.zst`.
+
 ## First run
 
 1. `fixer doctor` checks everything Fixer needs and says what is missing. It

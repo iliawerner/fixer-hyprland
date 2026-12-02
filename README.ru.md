@@ -58,6 +58,10 @@ bin/install
 `bin/install` собирает пакет через `makepkg` и ставит его. Удаляется он
 командой `sudo pacman -R fixer`. В AUR пакета пока нет.
 
+Или без сборки: скачай пакет со страницы
+[Releases](https://github.com/iliawerner/fixer-hyprland/releases) и
+поставь его командой `sudo pacman -U fixer-*.pkg.tar.zst`.
+
 ## Первый запуск
 
 1. `fixer doctor` проверяет всё, что нужно Fixer, и говорит, чего не
