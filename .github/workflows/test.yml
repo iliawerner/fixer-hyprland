@@ -27,8 +27,9 @@ jobs:
         run: pacman -S --noconfirm --needed base-devel cmake dbus python qt6-base qt6-declarative libxkbcommon xkeyboard-config ttf-dejavu
 
       - name: Set up a user and a locale like a desktop's
-        # Root can read any file, so tests about unreadable ones need an ordinary user, with a second group for tests that change a file's group; and the container generates no locale.
+        # Root can read any file, so tests about unreadable ones need an ordinary user, with a second group for tests that change a file's group; the container generates no locale and has no machine id, which a desktop always has.
         run: |
+          dbus-uuidgen --ensure=/etc/machine-id
           useradd -m tester
           groupadd other
           usermod -aG other tester

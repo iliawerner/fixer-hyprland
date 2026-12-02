@@ -469,6 +469,10 @@ private slots:
 
     void lockFromAnotherMachineIsNeverBelieved() {
         // A state folder on a shared disk: the pid means nothing here.
+        // Without a machine id of its own (a bare container) Fixer can tell
+        // machines apart only by their host names, as QLockFile does.
+        if (QSysInfo::machineUniqueId().isEmpty())
+            QSKIP("This machine has no machine id.");
         TempHome home;
         QVERIFY(ensurePrivateDirectory(home.paths.runtimeDir).ok());
         Namesake namesake;
